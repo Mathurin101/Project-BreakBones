@@ -26,10 +26,10 @@ public class InputManager : MonoBehaviour
     }
     void Start()
     {
-        if (SaveManager.instance.GetInputAssets() != null)
-        {
-            inputActions = SaveManager.instance.GetInputAssets();
-        }
+        //if (SaveManager.instance.GetInputAssets() != null)
+        //{
+        //    inputActions = SaveManager.instance.GetInputAssets();
+        //}
     }
 
     public void SwitchActionMapName(string mapName)

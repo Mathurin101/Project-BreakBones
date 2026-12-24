@@ -1016,7 +1016,7 @@
             "id": "92618951-47d9-4801-8764-aa4b860891c8",
             "actions": [
                 {
-                    "name": "New action",
+                    "name": "InteractionClick",
                     "type": "Button",
                     "id": "6d79e54c-5a32-4ea5-8a45-d6e5f49594a5",
                     "expectedControlType": "",
@@ -1030,11 +1030,11 @@
                 {
                     "name": "",
                     "id": "c86b2ce3-7945-41cb-8278-7cd0f619bb63",
-                    "path": "",
+                    "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "New action",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "InteractionClick",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -1,10 +1,12 @@
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 
 public class DialogueTrigger : MonoBehaviour
 {
-    Queue<Dialogue> theDialogue;
     public List<Dialogue> dialogues;
+
+    Queue<Dialogue> theDialogue;
 
     void Start()
     {
@@ -13,11 +15,14 @@ public class DialogueTrigger : MonoBehaviour
 
     public void TriggerDialogue()
     {
-        InputManager.instance.SwitchActionMapName("Dialogue");
+
+        // Debug.Log(InputManager.instance.GetCurrentActionMapName());
 
         DialogueManager.instance.ListToQueue(dialogues, ref theDialogue);
 
         DialogueManager.instance.InvokeOnStartDialogue(theDialogue);
-        // DialogueManager.instance.OnStartDialogue?.Invoke(theDialogue);
+
     }
+
+
 }

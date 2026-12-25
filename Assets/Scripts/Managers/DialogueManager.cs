@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using TMPro;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -18,11 +19,19 @@ public class DialogueManager : MonoBehaviour
     [Header("GameObject")]
     [SerializeField] GameObject dialoguePanel;
 
+    [Header("MISC")]
+    [SerializeField] Button TheNextButton;
 
-    InputAction ClickAction;
-    Dialogue CurrentDialogue;
+
+    //InputAction ClickAction;
+    Queue<Dialogue> mainDialogue;
+    Dialogue currentDialogue;
+
+    // bool isClicked = false;
 
     private int lineIndex = 0;
+
+    //const float waitSec = 0.3f;
 
     void OnDisable() => OnStartDialogue = null;
 
@@ -32,7 +41,7 @@ public class DialogueManager : MonoBehaviour
         {
             instance = this;
 
-            ClickAction = InputManager.instance.GetAction("Dialogue", "InteractionClick");
+            //ClickAction = InputManager.instance.GetAction("Interact");
         }
     }
 
@@ -41,58 +50,76 @@ public class DialogueManager : MonoBehaviour
     void Start()
     {
         OnStartDialogue += StartDialogue;
-        //ClickAction.performed += ShowFullDialogue;
-
+        // ClickAction.performed += clicked;
+        TheNextButton.onClick.AddListener(ClickedDialogue);
     }
 
     // Update is called once per frame
     void Update()
     {
-        //if (ClickAction.WasCompletedThisFrame())
-        //{
-        //    //if (lineIndex ==)
-        //    //{
-        //    StopAllCoroutines();
-        //    dialogueText.text = CurrentDialogue.lines[lineIndex];
-        //    //}
-        //}
+        //Debug.Log("dialogueText.text: " + dialogueText.text);
     }
 
     void StartDialogue(Queue<Dialogue> startDialogue)
     {
-        StartCoroutine(TypeDialogue(startDialogue));
+        ResetDisplayText();
+        lineIndex = 0;
+        mainDialogue = startDialogue;
+
+        currentDialogue = mainDialogue.Dequeue();
+
+        StartCoroutine(TypeDialogue());
     }
 
-    IEnumerator TypeDialogue(Queue<Dialogue> startDialogue)
+    IEnumerator TypeDialogue()
     {
+        ResetDisplayText();
+        Debug.Log("currentDialogue.lines[lineIndex]: " + currentDialogue.lines[lineIndex]);
 
-        for (int i = 0; i < startDialogue.Count;)
+        foreach (char CurrentChar in currentDialogue.lines[lineIndex].ToCharArray())
         {
-            CurrentDialogue = startDialogue.Dequeue();
-            dialogueText.text = string.Empty;
-
-            foreach (char CurrentChar in CurrentDialogue.lines[lineIndex].ToCharArray())
-            {
-                nameText.text = CurrentDialogue.name;
-                dialogueText.text += CurrentChar;
-                yield return new WaitForSeconds(CurrentDialogue.textSpeed);
-            }
+            //Debug.Log("CurrentDialogue.lines: " + (CurrentDialogue.lines.Length - 1));
+            nameText.text = currentDialogue.name;
+            //continue to get the rest of the characters
+            dialogueText.text += CurrentChar;
+            yield return new WaitForSeconds(currentDialogue.textSpeed);
         }
+    }
 
-        /*
-        foreach (Dialogue CurrentDialouge in startDialogue)
+    void ClickedDialogue()
+    {
+        string Text = dialogueText.GetParsedText();
+        //Debug.Log("Text: " + Text);
+
+        if (Text == currentDialogue.lines[lineIndex])
         {
-            
-            foreach (char CurrentChar in CurrentDialouge.lines[lineIndex].ToCharArray())
-            {
-                nameText.text = CurrentDialouge.name;
-                dialogueText.text += CurrentChar;
-                yield return new WaitForSeconds(CurrentDialouge.textSpeed);
-            }
+            Debug.Log("tried to get next line");
+            NextLine();
         }
-        startDialogue.Clear();
-    */
+        else if (Text != currentDialogue.lines[lineIndex])
+        {
+            Debug.Log("tried to ShowFullDialogue()");
+            ShowFullDialogue();
+        }
+    }
 
+    void NextLine()
+    {
+        if (lineIndex < currentDialogue.lines.Length - 1)
+        {
+            //get next line
+            lineIndex++;
+
+            ResetDisplayText();
+
+            //start new text
+            StartCoroutine(TypeDialogue());
+        }
+        else
+        {
+            Debug.Log("tried to GetNextDialogue()");
+            GetNextDialogue();
+        }
     }
 
     public void InvokeOnStartDialogue(Queue<Dialogue> startDialogue)
@@ -100,12 +127,32 @@ public class DialogueManager : MonoBehaviour
         OnStartDialogue?.Invoke(startDialogue);
     }
 
-    //void ShowFullDialogue(InputAction.CallbackContext context)
-    //{
-    //    StopAllCoroutines();
-    //dialogueText.text = string.Empty;
-    //    dialogueText.text = CurrentDialogue.lines[lineIndex];
-    //}
+    void ShowFullDialogue()
+    {
+        StopAllCoroutines();
+        dialogueText.text = string.Empty;
+        dialogueText.text = currentDialogue.lines[lineIndex];
+    }
+
+    void ResetDisplayText()
+    {
+        nameText.text = string.Empty;
+        dialogueText.text = string.Empty;
+    }
+
+    void GetNextDialogue()
+    {
+        if (mainDialogue.Equals(null))
+        {
+            Debug.Log("No more dialogue for now...");
+            return;
+        }
+        currentDialogue = null;
+        currentDialogue = mainDialogue.Dequeue();
+
+        //start new Dialogue
+        StartCoroutine(TypeDialogue());
+    }
 
     public void ListToQueue(List<Dialogue> list, ref Queue<Dialogue> queue)
     {

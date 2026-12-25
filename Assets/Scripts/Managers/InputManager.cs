@@ -81,6 +81,6 @@ public class InputManager : MonoBehaviour
         RebindOperationCache.Dispose();
     }
 
-
-
+    //debug 
+    public string GetCurrentActionMapName() => actionMapName;
 }

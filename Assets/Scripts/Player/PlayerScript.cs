@@ -32,6 +32,7 @@ public class PlayerScript : MonoBehaviour
     {
         attckAction.performed += Attck;
         inventoryAction.performed += OpenInventory;
+        GameManager.instance.OnGameOver += DisplayLoseScreen;
     }
 
     // Update is called once per frame
@@ -63,6 +64,12 @@ public class PlayerScript : MonoBehaviour
 
     void HpDecreasingOverTime()
     {
+        if (hp < 0)
+        {
+            GameManager.instance.CallGameOver();
+            return;
+        }
+
         hp -= hpDecreaseRate * Time.deltaTime;
         hpText.text = hp.ToString();
     }
@@ -72,4 +79,8 @@ public class PlayerScript : MonoBehaviour
         hpText.text = hp.ToString();
     }
 
+    void DisplayLoseScreen()
+    {
+        Debug.Log("you lose loser");
+    }
 }

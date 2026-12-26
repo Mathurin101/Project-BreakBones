@@ -10,22 +10,6 @@ public class Movement : MonoBehaviour
     [SerializeField] float jumpHeight = 2f;
     [SerializeField] int maxJumps = 1;
 
-    //[Header("GameObject")]
-    //[SerializeField] CharacterController playercontroller;
-
-    /*
-        [SerializeField] float attackDamage = 1f;//might make a serializeable field script?
-
-        [Header("Hp")]
-        [SerializeField] float hp = 1f;
-        [SerializeField] float hpDecreaseRate = 1f;
-        [SerializeField] float hpIncreaseRate = 1f;
-
-        [Header("Inventory")]
-        [SerializeField] int maxInventorySlot = 2;
-        [SerializeField] GameObject inventoryUI;
-    */
-
     //actions
     InputAction moveAction;
     InputAction jumpAction;

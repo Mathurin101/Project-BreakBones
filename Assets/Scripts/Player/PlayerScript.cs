@@ -50,7 +50,7 @@ public class PlayerScript : MonoBehaviour
         Blocking();
         DisplayHealthCracks();
 
-        Debug.Log("HealthCracks[" + barIndex + "].color.a: " + HealthCracks[barIndex].color.a);
+        //Debug.Log("HealthCracks[" + barIndex + "].color.a: " + HealthCracks[barIndex].color.a);
     }
 
     void Attck(InputAction.CallbackContext context)

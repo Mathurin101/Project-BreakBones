@@ -1,6 +1,9 @@
 using TMPro;
 using UnityEngine;
+using System.Collections.Generic;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
 
 public class PlayerScript : MonoBehaviour
 {
@@ -9,17 +12,22 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] float hpDecreaseRate = 1f;
     [SerializeField] float hpIncreaseRate = 1f;
     [SerializeField] TMP_Text hpText;
+    [SerializeField] List<Image> HealthCracks;
 
     [Header("Inventory")]
     [SerializeField] GameObject inventoryUI;
     [SerializeField] int maxInventorySlot = 2;
-    //[SerializeField] List<Items> inventory;
+    [SerializeField] List<Item> inventory;
+
+    [Header("Player")]
+    [SerializeField] GameObject playerBody;
 
     //actions
     InputAction attckAction;
     InputAction blockAction;
     InputAction inventoryAction;
 
+    int barIndex = 0;
     void Awake()
     {
         attckAction = InputManager.instance.GetAction("Attack");
@@ -40,12 +48,19 @@ public class PlayerScript : MonoBehaviour
     {
         HpDecreasingOverTime();
         Blocking();
+        DisplayHealthCracks();
+
+        Debug.Log("HealthCracks[" + barIndex + "].color.a: " + HealthCracks[barIndex].color.a);
     }
 
     void Attck(InputAction.CallbackContext context)
     {
         Debug.Log("you just attacked");
-        HpIncreasingOverTime();
+        //GameObject clone;
+        //inventory[0].transform.SetParent(transform, false);
+        //clone = Instantiate(inventory[0].gameObject);
+        //clone.transform.SetParent(transform);
+        //HpIncreasingOverTime();
     }
 
     void Blocking()
@@ -60,6 +75,16 @@ public class PlayerScript : MonoBehaviour
     {
 
         Debug.Log("The inventory opened");
+    }
+
+    void DisplayHealthCracks()
+    {
+
+        HealthCracks[barIndex].color += new Color(0, 0, 0, hpDecreaseRate * Time.deltaTime);
+        if (HealthCracks[barIndex].color.a >= 1f && barIndex < HealthCracks.Count - 1)
+        {
+            barIndex++;
+        }
     }
 
     void HpDecreasingOverTime()

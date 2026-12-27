@@ -19,13 +19,14 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] int maxInventorySlot = 2;
     [SerializeField] List<Item> inventory;
 
-    [Header("Player")]
-    [SerializeField] GameObject playerBody;
+
 
     //actions
     InputAction attckAction;
     InputAction blockAction;
     InputAction inventoryAction;
+
+
 
     int barIndex = 0;
     float maxHp = 5f;
@@ -112,8 +113,12 @@ public class PlayerScript : MonoBehaviour
         hpText.text = hp.ToString();
     }
 
-    void HpIncreasingOverTime()
+    void HpIncreasingOverTime(int additiveHp = 1)
     {
+        if ((hp + hpIncreaseRate) > maxHp + additiveHp)
+        {
+            return;
+        }
         hp += hpIncreaseRate;
         hpText.text = hp.ToString();
     }
@@ -122,4 +127,5 @@ public class PlayerScript : MonoBehaviour
     {
         Debug.Log("you lose loser");
     }
+
 }

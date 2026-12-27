@@ -9,6 +9,11 @@ public class Movement : MonoBehaviour
     [SerializeField] float gravity = 9.8f;
     [SerializeField] float jumpHeight = 2f;
     [SerializeField] int maxJumps = 1;
+    [SerializeField] float turnSpeed = 0.2f;
+
+
+    [Header("Player")]
+    [SerializeField] GameObject playerBody;
 
     //actions
     InputAction moveAction;
@@ -23,7 +28,9 @@ public class Movement : MonoBehaviour
     int jumpCount;
     float ogGravity;
 
-    private CharacterController playercontroller;
+    private CharacterController playerController;
+
+    float currentSprintSpeed = 1f;
 
     void Awake()
     {
@@ -31,7 +38,7 @@ public class Movement : MonoBehaviour
         jumpAction = InputManager.instance.GetAction("Jump");
         sprintAction = InputManager.instance.GetAction("Sprint");
 
-        playercontroller = GetComponentInChildren<CharacterController>();
+        playerController = GetComponentInChildren<CharacterController>();
 
         ogGravity = gravity;
     }
@@ -58,10 +65,12 @@ public class Movement : MonoBehaviour
     {
         if (moveAction.IsPressed())
         {
+            moveDirection = moveAmount.y * playerBody.transform.forward + moveAmount.x * playerBody.transform.right;
 
-            moveDirection = moveAmount.y * gameObject.transform.forward + moveAmount.x * gameObject.transform.right;
+            playerController.Move(moveDirection * walkSpeed * currentSprintSpeed * Time.deltaTime);
 
-            playercontroller.Move(moveDirection * walkSpeed * Time.deltaTime);
+            //look rotation
+            playerBody.transform.rotation *= Quaternion.Euler(0, moveAmount.x * turnSpeed, 0);
         }
     }
 
@@ -69,7 +78,12 @@ public class Movement : MonoBehaviour
     {
         if (sprintAction.IsPressed())
         {
-            playercontroller.Move(moveDirection * sprintSpeed * Time.deltaTime);
+            currentSprintSpeed = sprintSpeed;
+            // playercontroller.Move(moveDirection * sprintSpeed * Time.deltaTime);
+        }
+        if (sprintAction.WasReleasedThisFrame())
+        {
+            currentSprintSpeed = 1f;
         }
     }
 
@@ -81,13 +95,13 @@ public class Movement : MonoBehaviour
             jumpCount++;
         }
 
-        playercontroller.Move(jumpVelocity * Time.deltaTime);
+        playerController.Move(jumpVelocity * Time.deltaTime);
     }
 
     void CheckFalling()
     {
         //make sure to be on the ground
-        if (playercontroller.isGrounded)
+        if (playerController.isGrounded)
         {
             jumpVelocity = Vector3.zero;
             jumpCount = 0;
@@ -95,7 +109,7 @@ public class Movement : MonoBehaviour
             return;
         }
         jumpVelocity.y -= gravity * Time.deltaTime;
-        playercontroller.Move(jumpVelocity * Time.deltaTime);
+        playerController.Move(jumpVelocity * Time.deltaTime);
     }
 
 }

@@ -48,7 +48,7 @@ public class InputManager : MonoBehaviour
 
     public string GetActionKeyName(InputAction inputtedAction) => GetActionKeyName(InputActionReference.Create(inputtedAction));
 
-    public string GetActionKeyName(string actionName) => GetActionKeyName(InputActionReference.Create(inputActions.FindActionMap(actionMapName).FindAction(actionName)));
+    public string GetActionKeyName(string actionName) => GetActionKeyName(InputActionReference.Create(GetAction(actionName)));
 
     public string GetActionKeyName(InputActionReference inputtedActionRef)
     {

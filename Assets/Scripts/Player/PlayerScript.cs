@@ -28,6 +28,8 @@ public class PlayerScript : MonoBehaviour
     InputAction inventoryAction;
 
     int barIndex = 0;
+    float maxHp = 5f;
+
     void Awake()
     {
         attckAction = InputManager.instance.GetAction("Attack");
@@ -38,7 +40,8 @@ public class PlayerScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        attckAction.performed += Attck;
+        maxHp = hp;
+        attckAction.performed += Attack;
         inventoryAction.performed += OpenInventory;
         GameManager.instance.OnGameOver += DisplayLoseScreen;
     }
@@ -49,18 +52,16 @@ public class PlayerScript : MonoBehaviour
         HpDecreasingOverTime();
         Blocking();
         DisplayHealthCracks();
-
-        //Debug.Log("HealthCracks[" + barIndex + "].color.a: " + HealthCracks[barIndex].color.a);
     }
 
-    void Attck(InputAction.CallbackContext context)
+    void Attack(InputAction.CallbackContext context)
     {
         Debug.Log("you just attacked");
         //GameObject clone;
         //inventory[0].transform.SetParent(transform, false);
         //clone = Instantiate(inventory[0].gameObject);
         //clone.transform.SetParent(transform);
-        //HpIncreasingOverTime();
+        HpIncreasingOverTime();
     }
 
     void Blocking()
@@ -79,11 +80,23 @@ public class PlayerScript : MonoBehaviour
 
     void DisplayHealthCracks()
     {
+        //Calculate overall damage as a 0.0 to 1.0 value
+        float overallDamageTakenPercent = 1f - Mathf.Clamp01(hp / maxHp);
 
-        HealthCracks[barIndex].color += new Color(0, 0, 0, hpDecreaseRate * Time.deltaTime);
-        if (HealthCracks[barIndex].color.a >= 1f && barIndex < HealthCracks.Count - 1)
+        //Scale that percentage across the total number of crack images
+        float totalProgress = overallDamageTakenPercent * HealthCracks.Count;
+
+        for (int i = 0; i < HealthCracks.Count; i++)
         {
-            barIndex++;
+            //Determine the target alpha (0 to 1) for this specific crack image
+            //Ex: Image 0 (i = 0): 1.6 - 0 = 1.6 → clamped to 1.0 (100% visible)
+            //EX: Image 1 (i = 1): 1.6 - 1 = 0.6 → stays 0.6 (60% visible)
+            float targetAlpha = Mathf.Clamp01(totalProgress - i);
+
+            //Smoothly move the current alpha toward the target alpha using deltaTime
+            Color currentColor = HealthCracks[i].color;
+            currentColor.a = Mathf.MoveTowards(currentColor.a, targetAlpha, hpDecreaseRate * Time.deltaTime);
+            HealthCracks[i].color = currentColor;
         }
     }
 
@@ -98,6 +111,7 @@ public class PlayerScript : MonoBehaviour
         hp -= hpDecreaseRate * Time.deltaTime;
         hpText.text = hp.ToString();
     }
+
     void HpIncreasingOverTime()
     {
         hp += hpIncreaseRate;

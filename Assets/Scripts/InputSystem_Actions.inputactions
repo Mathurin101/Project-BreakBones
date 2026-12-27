@@ -409,17 +409,6 @@
                 },
                 {
                     "name": "",
-                    "id": "d91f2b39-3282-4ce5-914e-5fe7b2da8f94",
-                    "path": "<Mouse>/rightButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Block",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "206295f0-5713-4a2e-bf24-25016a674ac1",
                     "path": "<Keyboard>/q",
                     "interactions": "",

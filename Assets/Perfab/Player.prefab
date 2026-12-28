@@ -192,6 +192,8 @@ MonoBehaviour:
   gravity: 9.8
   jumpHeight: 5
   maxJumps: 1
+  turnSpeed: 2
+  playerBody: {fileID: 812750907880514122}
 --- !u!114 &3180108557006150076
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208,11 +210,17 @@ MonoBehaviour:
   hpDecreaseRate: 0.4
   hpIncreaseRate: 1
   hpText: {fileID: 0}
+  HealthCracks:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   inventoryUI: {fileID: 0}
   maxInventorySlot: 2
   inventory:
   - {fileID: 2584117829154892825, guid: f68f4163a3e006345ac0a6f319a9208e, type: 3}
-  playerBody: {fileID: 0}
 --- !u!1 &3928817974946481411
 GameObject:
   m_ObjectHideFlags: 0

@@ -26,9 +26,6 @@ public class PlayerScript : MonoBehaviour
     InputAction blockAction;
     InputAction inventoryAction;
 
-
-
-    int barIndex = 0;
     float maxHp = 5f;
 
     void Awake()

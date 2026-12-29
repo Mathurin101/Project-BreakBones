@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 using UnityEngine.AI;
 
 public class WitchAI : MonoBehaviour, IDamage
@@ -6,10 +7,12 @@ public class WitchAI : MonoBehaviour, IDamage
 
     [Header("Witch")]
     [SerializeField] GameObject witchBody;
+    [SerializeField] GameObject witchFrontPos;
     [SerializeField] float maxHP;
     [SerializeField] float healAmount;
     [SerializeField] float maxSightDistance = 100f;
     [SerializeField] float fieldOfView = 45f;
+    [SerializeField] float turnSpeed = 2f;
     [SerializeField] LayerMask PlayerLayer;
 
     [Header("NavMesh")]
@@ -17,22 +20,20 @@ public class WitchAI : MonoBehaviour, IDamage
 
     [Header("Splash Potion")]
     [SerializeField] GameObject splashPotion;
-    [SerializeField] float splashPotionDamage;
-    [SerializeField] float decayDuration;
-    [SerializeField] float decayDamage;
 
     [Header("Lighting Attacks")]
     [SerializeField] GameObject Lighting;
-    [SerializeField] float lightingDamage;
-    [SerializeField] float stunDuration;
 
     [Header("FireBall Attack")]
     [SerializeField] GameObject fireBall;
-    [SerializeField] float fireBallDamage;
-    [SerializeField] float shootRate;
-    [SerializeField] float shootRange;
+
+
+
+    [Header("Debug Mode")]
+    [SerializeField] bool isDebugModeOn = false;
 
     float currentHP;
+    float currentShootRate = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -44,9 +45,13 @@ public class WitchAI : MonoBehaviour, IDamage
     // Update is called once per frame
     void Update()
     {
+        currentShootRate += Time.deltaTime;
+
         if (CanSeePlayer())
         {
             FollowPlayer();
+
+            FireBall();
         }
 
 
@@ -54,10 +59,13 @@ public class WitchAI : MonoBehaviour, IDamage
 
     bool CanSeePlayer()
     {
-
+        FacePlayer();
         Vector3 WitchPos = witchBody.transform.position;
 
-        Debug.DrawRay(witchBody.transform.position, new Vector3(WitchPos.x + maxSightDistance, WitchPos.y, WitchPos.z), Color.purple);
+        if (isDebugModeOn)
+        {
+            Debug.DrawRay(witchBody.transform.position, new Vector3(WitchPos.x + maxSightDistance, WitchPos.y, WitchPos.z), Color.purple);
+        }
 
         //get current position of player
         Vector3 playerDirection = GameManager.instance.GetPlayerPosition() - WitchPos;
@@ -71,16 +79,31 @@ public class WitchAI : MonoBehaviour, IDamage
         return (hit.collider != null) && hit.collider.CompareTag("Player") && anglePlayer <= fieldOfView;
     }
 
+    void FacePlayer()
+    {
+        //get current position of witch
+        Vector3 WitchPos = witchBody.transform.position;
+
+        //get current position of player
+        Vector3 playerDirection = GameManager.instance.GetPlayerPosition() - WitchPos;
+
+        if (playerDirection.sqrMagnitude < 0.001f) return;
+
+        //get the forward direction and not the y because we don't want them to look up
+        Vector3 flatDirection = new Vector3(playerDirection.x, 0, playerDirection.z);
+
+        Quaternion targetPosition = Quaternion.LookRotation(flatDirection);
+
+        witchBody.transform.rotation = Quaternion.Lerp(witchBody.transform.rotation, targetPosition, turnSpeed * Time.deltaTime);
+
+    }
+
     void FollowPlayer()
     {
         navAgent.SetDestination(GameManager.instance.GetPlayer().transform.position);
     }
-    void RunFromPlayer()
-    {
-        //navAgent.SetDestination(GameManager.instance.GetPlayer().transform.position);
-    }
 
-    void MoveRandomly()
+    void MoveToRandomPosition()
     {
 
     }
@@ -92,7 +115,11 @@ public class WitchAI : MonoBehaviour, IDamage
 
     void FireBall()
     {
-
+        if (currentShootRate >= fireBall.GetComponent<FireBall>().GetAttackScript().GetShootRate())
+        {
+            Instantiate(fireBall, witchFrontPos.transform, false);
+            currentShootRate = 0;
+        }
     }
 
     void SplashPoitionAttack()
@@ -101,7 +128,7 @@ public class WitchAI : MonoBehaviour, IDamage
     }
 
     //------------  IDamage  ------------//
-    public void TakeDamage(int damageAmount)
+    public void TakeDamage(float damageAmount)
     {
         Debug.Log("you hit the witch: " + currentHP);
         currentHP -= damageAmount;

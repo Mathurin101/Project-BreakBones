@@ -127,7 +127,7 @@ public class PlayerScript : MonoBehaviour, IDamage
 
 
     //------------  IDamage  ------------//
-    public void TakeDamage(int damageAmount)
+    public void TakeDamage(float damageAmount)
     {
         hp -= damageAmount;
     }

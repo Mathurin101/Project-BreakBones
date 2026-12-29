@@ -125,7 +125,7 @@ public class WitchAI : MonoBehaviour, IDamage
     {
         //spawn a flat cylinder below the player 
         //  make it slowly glow red with a timer
-        //      onces its fully red spawn the cylinder onto the last place the player was
+        //      onces its fully red, spawn the cylinder onto the last place the player was
 
     }
 
@@ -141,6 +141,7 @@ public class WitchAI : MonoBehaviour, IDamage
     void SplashPoitionAttack()
     {
         //if witch is low on health 
+        //   move somewhere else and
         //   throw potion on to self to heal
 
         //else throw at the player

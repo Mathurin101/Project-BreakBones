@@ -8,15 +8,17 @@ public class WitchAI : MonoBehaviour, IDamage
     [Header("Witch")]
     [SerializeField] GameObject witchBody;
     [SerializeField] GameObject witchFrontPos;
-    [SerializeField] float maxHP;
+    [SerializeField] float maxHP = 2f;
     [SerializeField] float healAmount;
     [SerializeField] float maxSightDistance = 100f;
     [SerializeField] float fieldOfView = 45f;
     [SerializeField] float turnSpeed = 2f;
-    [SerializeField] LayerMask PlayerLayer;
+    [SerializeField] LayerMask playerLayer;
 
     [Header("NavMesh")]
     [SerializeField] NavMeshAgent navAgent;
+    [SerializeField] float maxMoveDistance = 5f;
+    [SerializeField] float moveDuration = 5f;
 
     [Header("Splash Potion")]
     [SerializeField] GameObject splashPotion;
@@ -27,13 +29,12 @@ public class WitchAI : MonoBehaviour, IDamage
     [Header("FireBall Attack")]
     [SerializeField] GameObject fireBall;
 
-
-
     [Header("Debug Mode")]
     [SerializeField] bool isDebugModeOn = false;
 
     float currentHP;
     float currentShootRate = 0;
+    float currentMoveDuration = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -46,12 +47,16 @@ public class WitchAI : MonoBehaviour, IDamage
     void Update()
     {
         currentShootRate += Time.deltaTime;
+        currentMoveDuration += Time.deltaTime;
+
+        MoveToRandomPosition();
 
         if (CanSeePlayer())
         {
+            FacePlayer();
             FollowPlayer();
 
-            FireBall();
+            //FireBall();
         }
 
 
@@ -59,7 +64,6 @@ public class WitchAI : MonoBehaviour, IDamage
 
     bool CanSeePlayer()
     {
-        FacePlayer();
         Vector3 WitchPos = witchBody.transform.position;
 
         if (isDebugModeOn)
@@ -74,7 +78,7 @@ public class WitchAI : MonoBehaviour, IDamage
         float anglePlayer = Vector3.Angle(playerDirection, witchBody.transform.forward);
 
         //check if it touched the player
-        Physics.Raycast(WitchPos, playerDirection, out RaycastHit hit, maxSightDistance, PlayerLayer);
+        Physics.Raycast(WitchPos, playerDirection, out RaycastHit hit, maxSightDistance, playerLayer);
 
         return (hit.collider != null) && hit.collider.CompareTag("Player") && anglePlayer <= fieldOfView;
     }
@@ -94,18 +98,27 @@ public class WitchAI : MonoBehaviour, IDamage
 
         Quaternion targetPosition = Quaternion.LookRotation(flatDirection);
 
+        //move the gameobject facing towards the target position
         witchBody.transform.rotation = Quaternion.Lerp(witchBody.transform.rotation, targetPosition, turnSpeed * Time.deltaTime);
 
     }
 
-    void FollowPlayer()
-    {
-        navAgent.SetDestination(GameManager.instance.GetPlayer().transform.position);
-    }
+    void FollowPlayer() => navAgent.SetDestination(GameManager.instance.GetPlayer().transform.position);
 
     void MoveToRandomPosition()
     {
+        if (currentMoveDuration >= moveDuration)
+        {
+            //find a random position within a sphere around the Witch in maxMoveDistance radius
+            Vector3 RandomPostion = Random.insideUnitSphere * maxMoveDistance;
 
+            //checking if the RandomPosition is within the nav Mesh
+            NavMesh.SamplePosition(RandomPostion, out NavMeshHit spot, maxMoveDistance, 1);
+
+            if (spot.position.x != float.PositiveInfinity) navAgent.SetDestination(spot.position);
+
+            currentMoveDuration = 0;
+        }
     }
 
     void LightAttack()

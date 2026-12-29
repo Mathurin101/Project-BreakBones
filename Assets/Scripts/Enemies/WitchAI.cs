@@ -123,6 +123,9 @@ public class WitchAI : MonoBehaviour, IDamage
 
     void LightAttack()
     {
+        //spawn a flat cylinder below the player 
+        //  make it slowly glow red
+        //      onces its fully red spawn the cylinder onto the last place the player was
 
     }
 
@@ -137,7 +140,11 @@ public class WitchAI : MonoBehaviour, IDamage
 
     void SplashPoitionAttack()
     {
+        //if witch is low on health 
+        //   throw potion on to self to heal
 
+        //else throw at the player
+        //   and do damage to the player
     }
 
     //------------  IDamage  ------------//

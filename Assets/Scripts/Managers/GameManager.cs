@@ -10,6 +10,8 @@ public class GameManager : MonoBehaviour
     public delegate void GameWinEventHandler();
     public event GameWinEventHandler OnGameWin;
 
+    [SerializeField] GameObject player;
+
     void Awake()
     {
         if (!instance) instance = this;
@@ -35,4 +37,7 @@ public class GameManager : MonoBehaviour
     public void CallGameOver() => OnGameOver?.Invoke();
 
     public void CallGameWin() => OnGameWin?.Invoke();
+
+    public GameObject GetPlayer() => player.GetComponent<Movement>().GetPlayerBody();
+    public Vector3 GetPlayerPosition() => player.GetComponent<Movement>().GetPlayerBody().transform.position;
 }

@@ -112,4 +112,5 @@ public class Movement : MonoBehaviour
         playerController.Move(jumpVelocity * Time.deltaTime);
     }
 
+    public GameObject GetPlayerBody() => playerBody;
 }

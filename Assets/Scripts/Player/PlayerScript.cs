@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 
-public class PlayerScript : MonoBehaviour
+public class PlayerScript : MonoBehaviour, IDamage
 {
     [Header("Health stats")]
     [SerializeField] float hp = 5f;
@@ -125,4 +125,10 @@ public class PlayerScript : MonoBehaviour
         Debug.Log("you lose loser");
     }
 
+
+    //------------  IDamage  ------------//
+    public void TakeDamage(int damageAmount)
+    {
+        hp -= damageAmount;
+    }
 }

@@ -124,7 +124,7 @@ public class WitchAI : MonoBehaviour, IDamage
     void LightAttack()
     {
         //spawn a flat cylinder below the player 
-        //  make it slowly glow red
+        //  make it slowly glow red with a timer
         //      onces its fully red spawn the cylinder onto the last place the player was
 
     }

@@ -18,5 +18,5 @@ MonoBehaviour:
   stunDuration: 0
   decayDamage: 1
   lifeDuration: 0.5
-  ShootRate: 0.59
+  ShootRate: 2.48
   shootSpeed: 0

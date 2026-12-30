@@ -3,24 +3,30 @@ using UnityEngine;
 public class SplashPotion : MonoBehaviour
 {
     [SerializeField] GameObject splashZone;
+    [SerializeField] float throwHeight = 2f;
+    [SerializeField] float moveDuration = 0.5f;
+
+    //for throw variables
+    float TravelTime;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
     }
 
-    // Update is called once per frame
     void Update()
     {
+        ThrownSelf();
+        // airTime -= Time.deltaTime;
+
 
     }
-
     void OnTriggerEnter(Collider other)
     {
-
         if (other.CompareTag("Floor"))
         {
+            Debug.Log("it touched the floor");
             SpawnSplashArea();
         }
 
@@ -28,7 +34,36 @@ public class SplashPotion : MonoBehaviour
 
     void SpawnSplashArea()
     {
-        Instantiate(splashZone, transform.position, transform.rotation);
+        Instantiate(splashZone, new Vector3(transform.position.x, transform.position.y, transform.position.z), splashZone.transform.rotation);
         Destroy(gameObject);
     }
+
+
+    void ThrownSelf()
+    {
+        //adding time makes the object move
+        TravelTime += Time.deltaTime;
+
+        float ZeroOrOne = TravelTime / moveDuration;
+
+        //move to target
+        Vector3 potionPosition = transform.position;
+        Vector3 playerPosition = GameManager.instance.GetPlayerPosition();
+
+        Vector3 positionInbetween = Vector3.Lerp(potionPosition, playerPosition, ZeroOrOne);
+
+        //moves the object in an arc
+        Vector3 arcMotion = Vector3.up * throwHeight * Mathf.Sin(ZeroOrOne * 3.14f);//sin(e) makes the actaully arc shape
+
+        //make the potion arc
+        transform.position = positionInbetween + arcMotion;
+
+        //reaches the position of player
+        if (ZeroOrOne >= 1)
+        {
+            //TravelTime = 0;
+        }
+    }
+
+    public Attacks GetAttackScript() => splashZone.GetComponent<Splash>().GetAttacks();
 }

@@ -69,6 +69,8 @@ public class WitchAI : MonoBehaviour, IDamage
 
         }
 
+        SplashPoitionAttack();
+
         if (isShootingFireBalls)
         {
 
@@ -156,6 +158,14 @@ public class WitchAI : MonoBehaviour, IDamage
 
     void SplashPoitionAttack()
     {
+        if (currentShootRate >= splashPotion.GetComponent<SplashPotion>().GetAttackScript().GetShootRate())
+        {
+            //GameObject potionClone;
+            // potionClone = Instantiate(splashPotion, witchFrontPos.transform);
+            Instantiate(splashPotion, witchFrontPos.transform.position, witchFrontPos.transform.rotation);
+            // potionClone.GetComponent<Rigidbody>().linearVelocity = transform.up;
+            currentShootRate = 0;
+        }
         //if witch is low on health 
         //   move somewhere else and
         //   throw potion on to self to heal

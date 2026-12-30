@@ -39,5 +39,5 @@ public class GameManager : MonoBehaviour
     public void CallGameWin() => OnGameWin?.Invoke();
 
     public GameObject GetPlayer() => player.GetComponent<Movement>().GetPlayerBody();
-    public Vector3 GetPlayerPosition() => player.GetComponent<Movement>().GetPlayerBody().transform.position;
+    public Vector3 GetPlayerPosition() => GetPlayer().transform.position;
 }

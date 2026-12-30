@@ -32,4 +32,6 @@ public class Splash : MonoBehaviour
 
         Destroy(gameObject, attackScript.GetLifeDuration());
     }
+
+    public Attacks GetAttacks() => attackScript;
 }

@@ -37,6 +37,7 @@ public class WitchAI : MonoBehaviour, IDamage
     float currentHP;
     float currentShootRate = 0;
     float currentMoveDuration = 0;
+    const float ThrowPotionAtSelf = -0.9f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -158,12 +159,12 @@ public class WitchAI : MonoBehaviour, IDamage
 
     void SplashPoitionAttack()
     {
+        GameObject PotionClone;
         if (currentShootRate >= splashPotion.GetComponent<SplashPotion>().GetAttackScript().GetShootRate())
         {
-            //GameObject potionClone;
-            // potionClone = Instantiate(splashPotion, witchFrontPos.transform);
-            Instantiate(splashPotion, witchFrontPos.transform.position, witchFrontPos.transform.rotation);
-            // potionClone.GetComponent<Rigidbody>().linearVelocity = transform.up;
+            PotionClone = Instantiate(splashPotion, witchFrontPos.transform.position, witchFrontPos.transform.rotation);
+            PotionClone.GetComponent<SplashPotion>().DontTargetPlayer();
+
             currentShootRate = 0;
         }
         //if witch is low on health 

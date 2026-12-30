@@ -8,7 +8,7 @@ public class SplashPotion : MonoBehaviour
 
     //for throw variables
     float TravelTime;
-
+    bool isTargetingPlayer = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -17,9 +17,11 @@ public class SplashPotion : MonoBehaviour
 
     void Update()
     {
+        Debug.Log("isTargetingPlayer: " + isTargetingPlayer);
+        //if (isTargetingPlayer)
+        //{
         ThrownSelf();
-        // airTime -= Time.deltaTime;
-
+        //}
 
     }
     void OnTriggerEnter(Collider other)
@@ -41,29 +43,31 @@ public class SplashPotion : MonoBehaviour
 
     void ThrownSelf()
     {
-        //adding time makes the object move
-        TravelTime += Time.deltaTime;
-
-        float ZeroOrOne = TravelTime / moveDuration;
-
-        //move to target
-        Vector3 potionPosition = transform.position;
-        Vector3 playerPosition = GameManager.instance.GetPlayerPosition();
-
-        Vector3 positionInbetween = Vector3.Lerp(potionPosition, playerPosition, ZeroOrOne);
-
-        //moves the object in an arc
-        Vector3 arcMotion = Vector3.up * throwHeight * Mathf.Sin(ZeroOrOne * 3.14f);//sin(e) makes the actaully arc shape
-
-        //make the potion arc
-        transform.position = positionInbetween + arcMotion;
-
-        //reaches the position of player
-        if (ZeroOrOne >= 1)
+        if (isTargetingPlayer)
         {
-            //TravelTime = 0;
+
+
+            //adding time makes the object move
+            TravelTime += Time.deltaTime;
+
+            float ZeroOrOne = TravelTime / moveDuration;
+
+            //move to target
+            Vector3 potionPosition = transform.position;
+            Vector3 playerPosition = GameManager.instance.GetPlayerPosition();
+
+            Vector3 positionInbetween = Vector3.Lerp(potionPosition, playerPosition, ZeroOrOne);
+
+            //moves the object in an arc
+            Vector3 arcMotion = Vector3.up * throwHeight * Mathf.Sin(ZeroOrOne * 3.14f);//sin(e) makes the actaully arc shape
+
+            //make the potion arc
+            transform.position = positionInbetween + arcMotion;
+
         }
     }
 
+
+    public void DontTargetPlayer() => isTargetingPlayer = false;
     public Attacks GetAttackScript() => splashZone.GetComponent<Splash>().GetAttacks();
 }

@@ -594,6 +594,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 706512973}
   m_CullTransparentMesh: 1
+--- !u!1 &813857678 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6762435112228614449, guid: edc5e409c0c3aa648b1e4b095ea4c4f4, type: 3}
+  m_PrefabInstance: {fileID: 1009116592337170372}
+  m_PrefabAsset: {fileID: 0}
+--- !u!54 &813857684
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 813857678}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 80
+  m_CollisionDetection: 0
 --- !u!1 &907130517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1594,26 +1626,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Witch
       objectReference: {fileID: 0}
-    - target: {fileID: 7566128679010300059, guid: edc5e409c0c3aa648b1e4b095ea4c4f4, type: 3}
-      propertyPath: maxHP
-      value: 4
+    - target: {fileID: 3323243437989391620, guid: edc5e409c0c3aa648b1e4b095ea4c4f4, type: 3}
+      propertyPath: m_TagString
+      value: Witch
       objectReference: {fileID: 0}
     - target: {fileID: 7566128679010300059, guid: edc5e409c0c3aa648b1e4b095ea4c4f4, type: 3}
-      propertyPath: fieldOfView
-      value: 45
+      propertyPath: isMovingRandomlyOn
+      value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 7566128679010300059, guid: edc5e409c0c3aa648b1e4b095ea4c4f4, type: 3}
-      propertyPath: maxMoveDistance
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 7566128679010300059, guid: edc5e409c0c3aa648b1e4b095ea4c4f4, type: 3}
-      propertyPath: playerLayer.m_Bits
-      value: 64
+    - target: {fileID: 8080364818141386393, guid: edc5e409c0c3aa648b1e4b095ea4c4f4, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6762435112228614449, guid: edc5e409c0c3aa648b1e4b095ea4c4f4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 813857684}
   m_SourcePrefab: {fileID: 100100000, guid: edc5e409c0c3aa648b1e4b095ea4c4f4, type: 3}
 --- !u!1001 &4369056558757470112
 PrefabInstance:
@@ -1629,7 +1660,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4095500771227977125, guid: 6981ec665c7002148b6fbd41d7ef4adb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.86
+      value: 1.4
       objectReference: {fileID: 0}
     - target: {fileID: 4095500771227977125, guid: 6981ec665c7002148b6fbd41d7ef4adb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1637,7 +1668,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4095500771227977125, guid: 6981ec665c7002148b6fbd41d7ef4adb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9.59
+      value: -0.63
       objectReference: {fileID: 0}
     - target: {fileID: 4095500771227977125, guid: 6981ec665c7002148b6fbd41d7ef4adb, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1735,10 +1766,6 @@ PrefabInstance:
     - target: {fileID: 3263728798729886979, guid: 66faae97c04da28468d6411f496ecf89, type: 3}
       propertyPath: m_Name
       value: Cylinder
-      objectReference: {fileID: 0}
-    - target: {fileID: 7654058519155777521, guid: 66faae97c04da28468d6411f496ecf89, type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

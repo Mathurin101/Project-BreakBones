@@ -47,15 +47,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WitchAI
   witchBody: {fileID: 6762435112228614449}
   witchFrontPos: {fileID: 4215762297203227118}
-  maxHP: 0
+  maxHP: 4
   healAmount: 0
   maxSightDistance: 20
   fieldOfView: 45
   turnSpeed: 100
-  PlayerLayer:
+  playerLayer:
     serializedVersion: 2
     m_Bits: 64
   navAgent: {fileID: 433066873165990709}
+  maxMoveDistance: 20
+  moveDuration: 5
   splashPotion: {fileID: 0}
   Lighting: {fileID: 0}
   fireBall: {fileID: 7137879389542931752, guid: 99d20734a54ea424a9d98aceb414f514, type: 3}
@@ -312,7 +314,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

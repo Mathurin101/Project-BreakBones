@@ -5,7 +5,7 @@ public class Attacks : ScriptableObject
 {
     public enum AttackType
     {
-        none = -1, projectile, meele
+        none = -1, projectile, meele, stationary
     }
     [Header("Attack Stats")]
     [SerializeField] AttackType attackType;

@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
 using UnityEngine.AI;
 
 public class WitchAI : MonoBehaviour, IDamage
@@ -30,7 +29,10 @@ public class WitchAI : MonoBehaviour, IDamage
     [SerializeField] GameObject fireBall;
 
     [Header("Debug Mode")]
-    [SerializeField] bool isDebugModeOn = false;
+    [SerializeField] bool isDrawLineDebugger = false;
+    [SerializeField] bool isMovingRandomlyOn = false;
+    [SerializeField] bool isShootingFireBalls = false;
+    [SerializeField] bool isFollowingPlayer = false;
 
     float currentHP;
     float currentShootRate = 0;
@@ -49,14 +51,27 @@ public class WitchAI : MonoBehaviour, IDamage
         currentShootRate += Time.deltaTime;
         currentMoveDuration += Time.deltaTime;
 
-        MoveToRandomPosition();
+        Debug.Log("Witch HP: " + maxHP);
+
+        if (isMovingRandomlyOn)
+        {
+            MoveToRandomPosition();
+        }
 
         if (CanSeePlayer())
         {
             FacePlayer();
-            FollowPlayer();
 
-            //FireBall();
+            if (isFollowingPlayer)
+            {
+                FollowPlayer();
+            }
+
+            if (isShootingFireBalls)
+            {
+
+                FireBall();
+            }
         }
 
 
@@ -66,7 +81,7 @@ public class WitchAI : MonoBehaviour, IDamage
     {
         Vector3 WitchPos = witchBody.transform.position;
 
-        if (isDebugModeOn)
+        if (isDrawLineDebugger)
         {
             Debug.DrawRay(witchBody.transform.position, new Vector3(WitchPos.x + maxSightDistance, WitchPos.y, WitchPos.z), Color.purple);
         }
@@ -151,8 +166,8 @@ public class WitchAI : MonoBehaviour, IDamage
     //------------  IDamage  ------------//
     public void TakeDamage(float damageAmount)
     {
-        Debug.Log("you hit the witch: " + currentHP);
         currentHP -= damageAmount;
+        Debug.Log("you hit the witch: " + currentHP);
 
         if (currentHP <= 0)
         {

@@ -51,7 +51,7 @@ public class WitchAI : MonoBehaviour, IDamage
         currentShootRate += Time.deltaTime;
         currentMoveDuration += Time.deltaTime;
 
-        Debug.Log("Witch HP: " + maxHP);
+        //Debug.Log("Witch HP: " + maxHP);
 
         if (isMovingRandomlyOn)
         {
@@ -67,11 +67,12 @@ public class WitchAI : MonoBehaviour, IDamage
                 FollowPlayer();
             }
 
-            if (isShootingFireBalls)
-            {
+        }
 
-                FireBall();
-            }
+        if (isShootingFireBalls)
+        {
+
+            FireBall();
         }
 
 

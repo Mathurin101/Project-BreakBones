@@ -58,10 +58,13 @@ MonoBehaviour:
   navAgent: {fileID: 433066873165990709}
   maxMoveDistance: 20
   moveDuration: 5
-  splashPotion: {fileID: 0}
+  splashPotion: {fileID: 2339863724687809345, guid: 6981ec665c7002148b6fbd41d7ef4adb, type: 3}
   Lighting: {fileID: 0}
   fireBall: {fileID: 7137879389542931752, guid: 99d20734a54ea424a9d98aceb414f514, type: 3}
-  isDebugModeOn: 1
+  isDrawLineDebugger: 0
+  isMovingRandomlyOn: 0
+  isShootingFireBalls: 1
+  isFollowingPlayer: 0
 --- !u!1 &3758245914658304220
 GameObject:
   m_ObjectHideFlags: 0
@@ -218,6 +221,7 @@ GameObject:
   - component: {fileID: 5042467949095196915}
   - component: {fileID: 8080364818141386393}
   - component: {fileID: 433066873165990709}
+  - component: {fileID: 8176942783393438048}
   m_Layer: 7
   m_Name: WitchBody
   m_TagString: Witch
@@ -344,3 +348,30 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!54 &8176942783393438048
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6762435112228614449}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 80
+  m_CollisionDetection: 0

@@ -19,4 +19,4 @@ MonoBehaviour:
   decayDamage: 0
   lifeDuration: 2.5
   ShootRate: 1.27
-  shootSpeed: 10
+  shootSpeed: 6.1

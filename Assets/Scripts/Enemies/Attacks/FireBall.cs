@@ -4,10 +4,14 @@ public class FireBall : MonoBehaviour
 {
     [SerializeField] public Attacks attackScript;
 
+    void Start()
+    {
+        MoveProjectile();
+    }
+
     // Update is called once per frame
     void Update()
     {
-        MoveProjectile();
     }
 
     void OnTriggerEnter(Collider other)
@@ -23,8 +27,7 @@ public class FireBall : MonoBehaviour
 
     public void MoveProjectile()
     {
-
-        gameObject.GetComponent<Rigidbody>().linearVelocity = transform.forward * attackScript.GetShootSpeed();//gameObject.GetComponentInParent<Transform>().localPosition * attackScript.GetShootSpeed();
+        GetComponent<Rigidbody>().linearVelocity = transform.forward * attackScript.GetShootSpeed();
         Destroy(gameObject, attackScript.GetLifeDuration());
     }
 

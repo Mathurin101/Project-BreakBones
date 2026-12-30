@@ -70,7 +70,7 @@ public class WitchAI : MonoBehaviour, IDamage
 
         }
 
-        SplashPoitionAttack();
+        //SplashPoitionAttack();
 
         if (isShootingFireBalls)
         {

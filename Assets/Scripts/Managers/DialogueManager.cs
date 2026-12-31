@@ -24,7 +24,7 @@ public class DialogueManager : MonoBehaviour
 
 
     //InputAction ClickAction;
-    Queue<Dialogue> mainDialogue;
+    Queue<Dialogue> mainDialogue = new();
     Dialogue currentDialogue;
 
     // bool isClicked = false;
@@ -51,7 +51,7 @@ public class DialogueManager : MonoBehaviour
     {
         OnStartDialogue += StartDialogue;
         // ClickAction.performed += clicked;
-        TheNextButton.onClick.AddListener(ClickedDialogue);
+        TheNextButton.onClick.AddListener(ContinueDialogue);
     }
 
     // Update is called once per frame
@@ -74,31 +74,31 @@ public class DialogueManager : MonoBehaviour
     IEnumerator TypeDialogue()
     {
         ResetDisplayText();
-        Debug.Log("currentDialogue.lines[lineIndex]: " + currentDialogue.lines[lineIndex]);
 
+        Debug.Log("currentDialogue.lines[" + lineIndex + "]: " + currentDialogue.lines[lineIndex]);
+
+        nameText.text = currentDialogue.name;
         foreach (char CurrentChar in currentDialogue.lines[lineIndex].ToCharArray())
         {
-            //Debug.Log("CurrentDialogue.lines: " + (CurrentDialogue.lines.Length - 1));
-            nameText.text = currentDialogue.name;
             //continue to get the rest of the characters
             dialogueText.text += CurrentChar;
+
             yield return new WaitForSeconds(currentDialogue.textSpeed);
         }
     }
 
-    void ClickedDialogue()
+    public void ContinueDialogue()
     {
         string Text = dialogueText.GetParsedText();
-        //Debug.Log("Text: " + Text);
 
         if (Text == currentDialogue.lines[lineIndex])
         {
-            Debug.Log("tried to get next line");
             NextLine();
         }
         else if (Text != currentDialogue.lines[lineIndex])
         {
-            Debug.Log("tried to ShowFullDialogue()");
+            Debug.Log("ContinueDialogue() -> Text: " + Text);
+            Debug.Log("ContinueDialogue() -> currentDialogue.lines[" + lineIndex + "]: " + currentDialogue.lines[lineIndex]);
             ShowFullDialogue();
         }
     }
@@ -117,7 +117,6 @@ public class DialogueManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("tried to GetNextDialogue()");
             GetNextDialogue();
         }
     }
@@ -132,6 +131,9 @@ public class DialogueManager : MonoBehaviour
         StopAllCoroutines();
         dialogueText.text = string.Empty;
         dialogueText.text = currentDialogue.lines[lineIndex];
+
+        // currentDialogue = mainDialogue.Dequeue();
+        Debug.Log("currentDialogue.lines[lineIndex]: " + currentDialogue.lines[lineIndex]);
     }
 
     void ResetDisplayText()
@@ -142,13 +144,21 @@ public class DialogueManager : MonoBehaviour
 
     void GetNextDialogue()
     {
-        if (mainDialogue.Equals(null))
+        if (mainDialogue.Count == 0)
         {
             Debug.Log("No more dialogue for now...");
             return;
         }
-        currentDialogue = null;
+        Debug.Log("mainDialogue.Count: " + mainDialogue.Count);
+
+        //currentDialogue = null;
         currentDialogue = mainDialogue.Dequeue();
+        Debug.Log("Getting next Dialogue from: " + currentDialogue.name);
+
+        //stops any other coroutines running in the background
+        StopAllCoroutines();
+
+        lineIndex = 0;
 
         //start new Dialogue
         StartCoroutine(TypeDialogue());

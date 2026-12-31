@@ -520,7 +520,7 @@ MonoBehaviour:
     textSpeed: 0.7
   - name: DHead
     lines:
-    - farting farting farting (Aisha)
+    - 'farting farting farting '
     - oh god it smells bad so awful, my nose hurts, it's in pain
     textSpeed: 0.3
 --- !u!1 &692847220

@@ -27,11 +27,7 @@ public class DialogueManager : MonoBehaviour
     Queue<Dialogue> mainDialogue = new();
     Dialogue currentDialogue;
 
-    // bool isClicked = false;
-
     private int lineIndex = 0;
-
-    //const float waitSec = 0.3f;
 
     void OnDisable() => OnStartDialogue = null;
 
@@ -57,7 +53,7 @@ public class DialogueManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //Debug.Log("dialogueText.text: " + dialogueText.text);
+
     }
 
     void StartDialogue(Queue<Dialogue> startDialogue)
@@ -75,8 +71,6 @@ public class DialogueManager : MonoBehaviour
     {
         ResetDisplayText();
 
-        Debug.Log("currentDialogue.lines[" + lineIndex + "]: " + currentDialogue.lines[lineIndex]);
-
         nameText.text = currentDialogue.name;
         foreach (char CurrentChar in currentDialogue.lines[lineIndex].ToCharArray())
         {
@@ -91,14 +85,15 @@ public class DialogueManager : MonoBehaviour
     {
         string Text = dialogueText.GetParsedText();
 
+        //if the text display shows the full text in the current line 
         if (Text == currentDialogue.lines[lineIndex])
         {
+            //get the next line
             NextLine();
         }
+        //if it doesn't display the full text in the current line 
         else if (Text != currentDialogue.lines[lineIndex])
         {
-            Debug.Log("ContinueDialogue() -> Text: " + Text);
-            Debug.Log("ContinueDialogue() -> currentDialogue.lines[" + lineIndex + "]: " + currentDialogue.lines[lineIndex]);
             ShowFullDialogue();
         }
     }
@@ -131,9 +126,6 @@ public class DialogueManager : MonoBehaviour
         StopAllCoroutines();
         dialogueText.text = string.Empty;
         dialogueText.text = currentDialogue.lines[lineIndex];
-
-        // currentDialogue = mainDialogue.Dequeue();
-        Debug.Log("currentDialogue.lines[lineIndex]: " + currentDialogue.lines[lineIndex]);
     }
 
     void ResetDisplayText()
@@ -149,11 +141,7 @@ public class DialogueManager : MonoBehaviour
             Debug.Log("No more dialogue for now...");
             return;
         }
-        Debug.Log("mainDialogue.Count: " + mainDialogue.Count);
-
-        //currentDialogue = null;
         currentDialogue = mainDialogue.Dequeue();
-        Debug.Log("Getting next Dialogue from: " + currentDialogue.name);
 
         //stops any other coroutines running in the background
         StopAllCoroutines();

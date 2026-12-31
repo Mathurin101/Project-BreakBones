@@ -47,7 +47,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightingZone
   Lighting: {fileID: 2858199482073201287, guid: 4d9af546f1b0e2441a1b5a2373cb0b06, type: 3}
-  attckCountDown: 2
+  currentColor: {fileID: 2100000, guid: bc2df2c12c7c754448b123fc7b63064e, type: 2}
+  endColor: {fileID: 2100000, guid: f2d9fbef3052db14fb6f12e05598fbc1, type: 2}
+  Transparency: 0.5
+  spawnLightingCountDown: 2
+  attackRate: 2.5
 --- !u!33 &3940440261517395710
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -81,7 +85,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f2d9fbef3052db14fb6f12e05598fbc1, type: 2}
+  - {fileID: 2100000, guid: bc2df2c12c7c754448b123fc7b63064e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

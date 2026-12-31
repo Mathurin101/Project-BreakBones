@@ -3,7 +3,6 @@ using UnityEngine;
 public class LightingAttack : MonoBehaviour
 {
     [SerializeField] public Attacks attackScript;
-
     void Start()
     {
         Destroy(gameObject, attackScript.GetLifeDuration());
@@ -16,6 +15,13 @@ public class LightingAttack : MonoBehaviour
             IDamage dmg = other.GetComponentInParent<IDamage>();
 
             dmg.TakeDamage(attackScript.GetDamage());
+            Destroy(gameObject);
         }
+
+    }
+
+    public void DestoryLightingAttack()
+    {
+        Destroy(gameObject, attackScript.GetLifeDuration());
     }
 }

@@ -8,7 +8,6 @@ public class WitchAI : MonoBehaviour, IDamage
     [SerializeField] GameObject witchBody;
     [SerializeField] GameObject witchFrontPos;
     [SerializeField] float maxHP = 2f;
-    [SerializeField] float healAmount;
     [SerializeField] float maxSightDistance = 100f;
     [SerializeField] float fieldOfView = 45f;
     [SerializeField] float turnSpeed = 2f;
@@ -30,14 +29,17 @@ public class WitchAI : MonoBehaviour, IDamage
 
     [Header("Debug Mode")]
     [SerializeField] bool isDrawLineDebugger = false;
-    [SerializeField] bool isMovingRandomlyOn = false;
+    [SerializeField] bool isMovingRandomly = false;
+    [SerializeField] bool isSeeingPlayer = false;
     [SerializeField] bool isShootingFireBalls = false;
     [SerializeField] bool isFollowingPlayer = false;
+    [SerializeField] bool isShootingLightAttack = false;
+    [SerializeField] bool isSplashPoitionAttack = false;
+    [SerializeField] bool isSplashPoitionSelf = false;
 
     float currentHP;
     float currentShootRate = 0;
     float currentMoveDuration = 0;
-    const float ThrowPotionAtSelf = -0.9f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -54,29 +56,38 @@ public class WitchAI : MonoBehaviour, IDamage
 
         //Debug.Log("Witch HP: " + maxHP);
 
-        if (isMovingRandomlyOn)
-        {
-            MoveToRandomPosition();
-        }
 
-        if (CanSeePlayer())
+
+        if (CanSeePlayer() || isSeeingPlayer)
         {
             FacePlayer();
+
+            if (isMovingRandomly)
+            {
+                MoveToRandomPosition();
+            }
 
             if (isFollowingPlayer)
             {
                 FollowPlayer();
             }
+            if (isShootingLightAttack)
+            {
+                LightAttack();
+            }
+
+            if (isSplashPoitionAttack)
+            {
+                SplashPoitionAttack();
+            }
+            if (isShootingFireBalls)
+            {
+
+                FireBall();
+            }
 
         }
 
-        //SplashPoitionAttack();
-
-        if (isShootingFireBalls)
-        {
-
-            FireBall();
-        }
 
 
     }
@@ -142,9 +153,17 @@ public class WitchAI : MonoBehaviour, IDamage
 
     void LightAttack()
     {
-        //spawn a flat cylinder below the player 
-        //  make it slowly glow red with a timer
-        //      onces its fully red, spawn the cylinder onto the last place the player was
+        Vector3 PlayerPostion = GameManager.instance.GetPlayerPosition();
+
+        if (currentShootRate >= Lighting.GetComponent<LightingZone>().GetAttackRate())
+        {
+            //spawn a flat cylinder below the player 
+            Instantiate(Lighting, new Vector3(PlayerPostion.x, PlayerPostion.y - 1, PlayerPostion.z), Quaternion.identity);
+
+            //  make it slowly glow red with a timer
+            //      onces its fully red, spawn the cylinder onto the last place the player was
+            currentShootRate = 0;
+        }
 
     }
 
@@ -159,20 +178,35 @@ public class WitchAI : MonoBehaviour, IDamage
 
     void SplashPoitionAttack()
     {
+        //if witch is low on health 
+        if (currentHP <= 2 || isSplashPoitionSelf)
+        {
+            //   move somewhere else and
+            MoveToRandomPosition();
+
+            //   throw potion on to self to heal
+            SpawnPotion(false);
+        }
+        else
+        {
+            //else throw at the player
+            //   and do damage to the player
+            SpawnPotion(true);
+        }
+
+
+    }
+
+    void SpawnPotion(bool throwAtPlayer)
+    {
         GameObject PotionClone;
         if (currentShootRate >= splashPotion.GetComponent<SplashPotion>().GetAttackScript().GetShootRate())
         {
             PotionClone = Instantiate(splashPotion, witchFrontPos.transform.position, witchFrontPos.transform.rotation);
-            PotionClone.GetComponent<SplashPotion>().DontTargetPlayer();
+            PotionClone.GetComponent<SplashPotion>().SetTargetPlayer(throwAtPlayer);
 
             currentShootRate = 0;
         }
-        //if witch is low on health 
-        //   move somewhere else and
-        //   throw potion on to self to heal
-
-        //else throw at the player
-        //   and do damage to the player
     }
 
     //------------  IDamage  ------------//

@@ -45,8 +45,6 @@ public class SplashPotion : MonoBehaviour
     {
         if (isTargetingPlayer)
         {
-
-
             //adding time makes the object move
             TravelTime += Time.deltaTime;
 
@@ -68,6 +66,6 @@ public class SplashPotion : MonoBehaviour
     }
 
 
-    public void DontTargetPlayer() => isTargetingPlayer = false;
+    public void SetTargetPlayer(bool targetPlayer = false) => isTargetingPlayer = targetPlayer;
     public Attacks GetAttackScript() => splashZone.GetComponent<Splash>().GetAttacks();
 }

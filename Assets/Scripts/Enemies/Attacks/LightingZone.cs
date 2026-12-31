@@ -8,9 +8,8 @@ public class LightingZone : MonoBehaviour
     [SerializeField] Material currentColor;
     [SerializeField] Material endColor;
     [SerializeField] float Transparency = .5f;
-    [SerializeField] float attckCountDown = 2f;
-
-    float x = 0, y = 0, z = 0;
+    [SerializeField] float spawnLightingCountDown = 2f;
+    [SerializeField] float attackRate = 2f;
 
     Color timerColor;
     Color settingColor;
@@ -28,7 +27,7 @@ public class LightingZone : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        attckCountDown -= Time.deltaTime;
+        spawnLightingCountDown -= Time.deltaTime;
 
         ChangeColorOverTime();
         SpawnLightingAttack();
@@ -36,10 +35,12 @@ public class LightingZone : MonoBehaviour
 
     void SpawnLightingAttack()
     {
-        if (attckCountDown <= 0)
-        {
+        Vector3 lightZone = transform.position;
 
-            Instantiate(Lighting, transform.position, Quaternion.identity);
+        if (spawnLightingCountDown <= 0)
+        {
+            Instantiate(Lighting, new Vector3(lightZone.x, lightZone.y + 3, lightZone.z), Quaternion.identity);
+            //lightingClone.GetComponent<LightingAttack>().DestoryLightingAttack();
             Destroy(gameObject);
         }
     }
@@ -61,4 +62,6 @@ public class LightingZone : MonoBehaviour
         currentColor.color = settingColor;
         transform.GetComponent<MeshRenderer>().material = currentColor;
     }
+
+    public float GetAttackRate() => attackRate;
 }

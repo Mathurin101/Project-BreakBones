@@ -14,27 +14,39 @@ public class MainMenu : MonoBehaviour
     [SerializeField] Button exitButton;
 
     [Header("Tabs")]
-    [SerializeField] GameObject activeTab;
     [SerializeField] GameObject settingsTab;
     [SerializeField] GameObject creditsTab;
 
     [Header("MiniTabs")]
     [SerializeField] GameObject keybindTab;
     [SerializeField] GameObject audioTab;
+    [SerializeField] Button audioTabButton;
+    [SerializeField] Button keybindTabButton;
 
     [Header("Menu")]
     [SerializeField] TMP_Text gameTitle;
+    [SerializeField] GameObject ButtonsParent;
 
     [Header("GameMap")]
     [SerializeField] String gameMapName;
 
+    GameObject activeTab;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        SetButtonVisiblity(true);
+
         playButton.onClick.AddListener(StartGame);
         settingButton.onClick.AddListener(EnterSettings);
         creditsButton.onClick.AddListener(EnterCredits);
         exitTabButton.onClick.AddListener(ExitTab);
+
+        audioTabButton.onClick.AddListener(EnterSettingsAudioTab);
+        keybindTabButton.onClick.AddListener(EnterSettingsKeybindTab);
+
+        keybindTab.SetActive(false);
+        audioTab.SetActive(false);
+        settingsTab.SetActive(false);
     }
 
     public void StartGame()
@@ -42,7 +54,24 @@ public class MainMenu : MonoBehaviour
         if (gameMapName != "") SceneManager.LoadScene(gameMapName);
     }
 
-    void EnterSettings() => SwitchingTabs(settingsTab);
+    void EnterSettings()
+    {
+        SwitchingTabs(settingsTab);
+        keybindTab.SetActive(true);
+    }
+
+    void EnterSettingsAudioTab()
+    {
+        audioTab.SetActive(true);
+        keybindTab.SetActive(false);
+        exitTabButton.gameObject.SetActive(true);
+    }
+
+    void EnterSettingsKeybindTab()
+    {
+        audioTab.SetActive(false);
+        keybindTab.SetActive(true);
+    }
 
     void EnterCredits() => SwitchingTabs(creditsTab);
 
@@ -68,7 +97,7 @@ public class MainMenu : MonoBehaviour
     void SetActiveTab(GameObject switchToThisTab)
     {
         //Turn off previous tab
-        activeTab.SetActive(false);
+        if (activeTab != null) activeTab.SetActive(false);
 
         //Switch Tab
         activeTab = switchToThisTab;
@@ -77,9 +106,8 @@ public class MainMenu : MonoBehaviour
 
     void SetButtonVisiblity(bool isOn)
     {
-        playButton.gameObject.SetActive(isOn);
-        settingButton.gameObject.SetActive(isOn);
-        creditsButton.gameObject.SetActive(isOn);
-        exitButton.gameObject.SetActive(isOn);
+        ButtonsParent.SetActive(isOn);
+
+        gameTitle.gameObject.SetActive(isOn);
     }
 }

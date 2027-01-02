@@ -11,7 +11,6 @@ public class PlayerScript : MonoBehaviour, IDamage
     [SerializeField] float hp = 5f;
     [SerializeField] float hpDecreaseRate = 1f;
     [SerializeField] float hpIncreaseRate = 1f;
-    [SerializeField] TMP_Text hpText;
     [SerializeField] List<Image> HealthCracks;
 
     [Header("Inventory")]
@@ -78,6 +77,8 @@ public class PlayerScript : MonoBehaviour, IDamage
 
     void DisplayHealthCracks()
     {
+        if (HealthCracks.Count == 0 || HealthCracks == null) return;
+
         //Calculate overall damage as a 0.0 to 1.0 value
         float overallDamageTakenPercent = 1f - Mathf.Clamp01(hp / maxHp);
 
@@ -107,7 +108,6 @@ public class PlayerScript : MonoBehaviour, IDamage
         }
 
         hp -= hpDecreaseRate * Time.deltaTime;
-        hpText.text = hp.ToString();
     }
 
     void HpIncreasingOverTime(int additiveHp = 1)
@@ -117,7 +117,7 @@ public class PlayerScript : MonoBehaviour, IDamage
             return;
         }
         hp += hpIncreaseRate;
-        hpText.text = hp.ToString();
+
     }
 
     void DisplayLoseScreen()

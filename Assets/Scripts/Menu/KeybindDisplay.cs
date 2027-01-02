@@ -9,7 +9,6 @@ public class KeybindDisplay : MonoBehaviour
         W, UP, S, Down, A, Left, D, Right
     }
     [Header("ButtonDisplays")]
-    [SerializeField] Button attackButtonDisplay;
     [SerializeField] Button blockButtonDisplay;
     [SerializeField] Button inventoryButtonDisplay;
 
@@ -18,19 +17,22 @@ public class KeybindDisplay : MonoBehaviour
     [SerializeField] TMP_Text moveDisplayArrows;
     [SerializeField] TMP_Text jumpDisplay;
     [SerializeField] TMP_Text sprintDisplay;
+    [SerializeField] TMP_Text attackDisplay;
 
 
     void Start()
     {
+        blockButtonDisplay.onClick.AddListener(ChangeRebindBlock);
+        inventoryButtonDisplay.onClick.AddListener(ChangeRebindInventory);
+        DisplayMoveText();
     }
 
     void FixedUpdate()
     {
-        UpdateMoveText();
         UpdateActionText();
     }
 
-    void UpdateMoveText()
+    void DisplayMoveText()
     {
         var Input = InputManager.instance;
 
@@ -54,15 +56,19 @@ public class KeybindDisplay : MonoBehaviour
 
         jumpDisplay.text = Input.GetActionKeyName("Jump");
         sprintDisplay.text = Input.GetActionKeyName("Sprint");
+        attackDisplay.text = Input.GetActionKeyName("Attack");
     }
 
     void UpdateActionText()
     {
         var Input = InputManager.instance;
 
-        attackButtonDisplay.GetComponentInChildren<TMP_Text>().text = Input.GetActionKeyName("Attack");
         blockButtonDisplay.GetComponentInChildren<TMP_Text>().text = Input.GetActionKeyName("Block");
         inventoryButtonDisplay.GetComponentInChildren<TMP_Text>().text = Input.GetActionKeyName("Inventory");
     }
 
+
+    void ChangeRebindBlock() => InputManager.instance.StartRebinding("Block", "Empty", "Player");
+
+    void ChangeRebindInventory() => InputManager.instance.StartRebinding("Inventory", "Empty", "Player");
 }

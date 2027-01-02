@@ -76,6 +76,11 @@ public class InputManager : MonoBehaviour
         StartRebinding(InputActionReference.Create(inputtedAction), goToMap, goBackToMap);
     }
 
+    public void StartRebinding(string actionName, string goToMap, string goBackToMap)
+    {
+        StartRebinding(InputActionReference.Create(GetAction(actionName)), goToMap, goBackToMap);
+    }
+
     void OnRebindComplete()
     {
         RebindOperationCache.Dispose();

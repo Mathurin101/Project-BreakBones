@@ -54,9 +54,6 @@ public class WitchAI : MonoBehaviour, IDamage
         currentShootRate += Time.deltaTime;
         currentMoveDuration += Time.deltaTime;
 
-        //Debug.Log("Witch HP: " + maxHP);
-
-
 
         if (CanSeePlayer() || isSeeingPlayer)
         {
@@ -82,9 +79,10 @@ public class WitchAI : MonoBehaviour, IDamage
             }
             if (isShootingFireBalls)
             {
-
                 FireBall();
             }
+
+
 
         }
 
@@ -176,28 +174,7 @@ public class WitchAI : MonoBehaviour, IDamage
         }
     }
 
-    void SplashPoitionAttack()
-    {
-        //if witch is low on health 
-        if (currentHP <= 2 || isSplashPoitionSelf)
-        {
-            //   move somewhere else and
-            MoveToRandomPosition();
-
-            //   throw potion on to self to heal
-            SpawnPotion(false);
-        }
-        else
-        {
-            //else throw at the player
-            //   and do damage to the player
-            SpawnPotion(true);
-        }
-
-
-    }
-
-    void SpawnPotion(bool throwAtPlayer)
+    void SplashPoitionAttack(bool throwAtPlayer = false)
     {
         GameObject PotionClone;
         if (currentShootRate >= splashPotion.GetComponent<SplashPotion>().GetAttackScript().GetShootRate())
@@ -208,6 +185,7 @@ public class WitchAI : MonoBehaviour, IDamage
             currentShootRate = 0;
         }
     }
+
 
     //------------  IDamage  ------------//
     public void TakeDamage(float damageAmount)

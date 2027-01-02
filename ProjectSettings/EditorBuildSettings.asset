@@ -5,8 +5,14 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
-    path: Assets/Scenes/TestingDialogue.unity
+  - enabled: 0
+    path: Assets/Scenes/Testing/TestingDialogue.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: 560295e27ffcff94a847b6ddacd2dccd
+  - enabled: 1
+    path: Assets/Scenes/Bar.unity
+    guid: 959e09fc93f915749a1a659a2877737e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

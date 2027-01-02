@@ -46,14 +46,14 @@ public class InputManager : MonoBehaviour
 
     public InputAction GetAction(string actionName) => inputActions.FindActionMap(actionMapName).FindAction(actionName);
 
-    public string GetActionKeyName(InputAction inputtedAction) => GetActionKeyName(InputActionReference.Create(inputtedAction));
+    public string GetActionKeyName(InputAction inputtedAction, int index = 0) => GetActionKeyName(InputActionReference.Create(inputtedAction), index);
 
-    public string GetActionKeyName(string actionName) => GetActionKeyName(InputActionReference.Create(GetAction(actionName)));
+    public string GetActionKeyName(string actionName, int index = 0) => GetActionKeyName(InputActionReference.Create(GetAction(actionName)), index);
 
-    public string GetActionKeyName(InputActionReference inputtedActionRef)
+    public string GetActionKeyName(InputActionReference inputtedActionRef, int index = 0)
     {
         //get the current index of the controlls the player is currently using which will be at zero
-        int BindindIndex = inputtedActionRef.action.GetBindingIndexForControl(inputtedActionRef.action.controls[0]);
+        int BindindIndex = inputtedActionRef.action.GetBindingIndexForControl(inputtedActionRef.action.controls[index]);
 
         return InputControlPath.ToHumanReadableString(inputtedActionRef.action.bindings[BindindIndex].effectivePath,
         InputControlPath.HumanReadableStringOptions.OmitDevice);//will get the letter of the key/controls
@@ -71,9 +71,9 @@ public class InputManager : MonoBehaviour
         SwitchActionMapName(goBackToMap);
     }
 
-    public void StartRebinding(InputAction inputtedAction)
+    public void StartRebinding(InputAction inputtedAction, string goToMap, string goBackToMap)
     {
-        StartRebinding(InputActionReference.Create(inputtedAction));
+        StartRebinding(InputActionReference.Create(inputtedAction), goToMap, goBackToMap);
     }
 
     void OnRebindComplete()

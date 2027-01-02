@@ -409,17 +409,6 @@
                 },
                 {
                     "name": "",
-                    "id": "206295f0-5713-4a2e-bf24-25016a674ac1",
-                    "path": "<Keyboard>/q",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Inventory",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "e2d7f5ba-2e8d-432f-a2a9-744dfd9c854a",
                     "path": "<Keyboard>/tab",
                     "interactions": "",

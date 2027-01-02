@@ -1,5 +1,6 @@
 using UnityEngine;
 
+
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
@@ -10,7 +11,14 @@ public class GameManager : MonoBehaviour
     public delegate void GameWinEventHandler();
     public event GameWinEventHandler OnGameWin;
 
+    [Header("Player")]
     [SerializeField] GameObject player;
+
+    [Header("Win/Lose")]
+    [SerializeField] GameObject winScreen;
+    [SerializeField] GameObject loseScreen;
+
+    float ogTimeScale;
 
     void Awake()
     {
@@ -25,7 +33,8 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        ogTimeScale = Time.timeScale;
+        MakeCursorVisible();
     }
 
     // Update is called once per frame
@@ -40,4 +49,29 @@ public class GameManager : MonoBehaviour
 
     public GameObject GetPlayer() => player.GetComponent<Movement>().GetPlayerBody();
     public Vector3 GetPlayerPosition() => GetPlayer().transform.position;
+
+    public void MakeCursorVisible() => Cursor.visible = true;
+
+    public void MakeCursorInvisible() => Cursor.visible = true;
+
+    public void LockCursor() => Cursor.lockState = CursorLockMode.Locked;
+
+    public void UnLockCursor() => Cursor.lockState = CursorLockMode.None;
+
+    public void PauseTime()
+    {
+        Time.timeScale = 0f;
+
+        UnLockCursor();
+        MakeCursorVisible();
+    }
+
+    public void UnPauseTime()
+    {
+        Time.timeScale = ogTimeScale;
+
+        LockCursor();
+        MakeCursorInvisible();
+    }
+
 }

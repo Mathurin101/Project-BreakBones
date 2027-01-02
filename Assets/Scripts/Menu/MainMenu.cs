@@ -11,7 +11,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] Button settingButton;
     [SerializeField] Button creditsButton;
     [SerializeField] Button exitTabButton;
-    [SerializeField] Button exitButton;
+    [SerializeField] Button quitButton;
 
     [Header("Tabs")]
     [SerializeField] GameObject settingsTab;
@@ -40,6 +40,8 @@ public class MainMenu : MonoBehaviour
         settingButton.onClick.AddListener(EnterSettings);
         creditsButton.onClick.AddListener(EnterCredits);
         exitTabButton.onClick.AddListener(ExitTab);
+
+        quitButton.onClick.AddListener(QuitButton);
 
         audioTabButton.onClick.AddListener(EnterSettingsAudioTab);
         keybindTabButton.onClick.AddListener(EnterSettingsKeybindTab);
@@ -109,5 +111,18 @@ public class MainMenu : MonoBehaviour
         ButtonsParent.SetActive(isOn);
 
         gameTitle.gameObject.SetActive(isOn);
+    }
+
+    void QuitButton()
+    {
+        //if still in editor of unity
+#if UNITY_EDITOR
+
+        UnityEditor.EditorApplication.isPlaying = false;
+
+        //take me out of the game
+#else
+        Application.Quit();
+#endif
     }
 }

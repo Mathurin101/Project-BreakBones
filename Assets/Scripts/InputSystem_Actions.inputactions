@@ -87,7 +87,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "PauseGame",
+                    "name": "Pause",
                     "type": "Button",
                     "id": "5ef17342-d1c7-4996-a38b-a2e2ef861d6e",
                     "expectedControlType": "",
@@ -435,7 +435,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "PauseGame",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

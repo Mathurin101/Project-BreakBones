@@ -77,7 +77,6 @@ public class PlayerScript : MonoBehaviour, IDamage
 
     void DisplayHealthCracks()
     {
-        if (HealthCracks.Count == 0 || HealthCracks == null) return;
 
         //Calculate overall damage as a 0.0 to 1.0 value
         float overallDamageTakenPercent = 1f - Mathf.Clamp01(hp / maxHp);

@@ -67,6 +67,7 @@ public class PauseManager : MonoBehaviour
         pauseMenu.SetActive(false);
         GameManager.instance.UnPauseTime();
         GameManager.instance.LockCursor();
+        InputManager.instance.GetAction("Move").Enable();
     }
 
     public void PauseGame(InputAction.CallbackContext context)
@@ -74,6 +75,7 @@ public class PauseManager : MonoBehaviour
         pauseMenu.SetActive(true);
         GameManager.instance.PauseTime();
         GameManager.instance.UnLockCursor();
+        InputManager.instance.GetAction("Move").Disable();
     }
 
     void EnterSettings()
@@ -147,7 +149,7 @@ public class PauseManager : MonoBehaviour
 
         //take me out of the game
 #else
-        Application.Quit();
+                Application.Quit();
 #endif
     }
 }

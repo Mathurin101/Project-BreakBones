@@ -22,7 +22,11 @@ public class GameManager : MonoBehaviour
 
     void Awake()
     {
-        if (!instance) instance = this;
+        if (!instance)
+        {
+            instance = this;
+            ogTimeScale = Time.timeScale;
+        }
     }
 
     void OnDisable()
@@ -33,7 +37,7 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        ogTimeScale = Time.timeScale;
+
         MakeCursorVisible();
     }
 

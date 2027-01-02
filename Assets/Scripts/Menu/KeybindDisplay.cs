@@ -27,6 +27,10 @@ public class KeybindDisplay : MonoBehaviour
         DisplayMoveText();
     }
 
+    void Update()
+    {
+        DisplayMoveText();
+    }
     void FixedUpdate()
     {
         UpdateActionText();

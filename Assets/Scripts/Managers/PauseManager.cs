@@ -1,7 +1,6 @@
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
-using System;
 using UnityEngine.InputSystem;
 using UnityEngine;
 
@@ -30,11 +29,12 @@ public class PauseManager : MonoBehaviour
     [SerializeField] GameObject pauseMenu;
 
     [Header("MenuMap")]
-    [SerializeField] String menuMapName;
+    [SerializeField] string menuMapName;
 
     GameObject activeTab;
 
     InputAction pauseAction;
+
     void Awake()
     {
         pauseAction = InputManager.instance.GetAction("Pause");
@@ -48,6 +48,7 @@ public class PauseManager : MonoBehaviour
         resumeButton.onClick.AddListener(ResumeGame);
         settingButton.onClick.AddListener(EnterSettings);
         creditsButton.onClick.AddListener(EnterCredits);
+
         exitTabButton.onClick.AddListener(ExitTab);
 
         quitButton.onClick.AddListener(QuitButton);
@@ -62,6 +63,7 @@ public class PauseManager : MonoBehaviour
         settingsTab.SetActive(false);
     }
 
+
     public void ResumeGame()
     {
         pauseMenu.SetActive(false);
@@ -70,7 +72,7 @@ public class PauseManager : MonoBehaviour
         InputManager.instance.GetAction("Move").Enable();
     }
 
-    public void PauseGame(InputAction.CallbackContext context)
+    public void PauseGame(InputAction.CallbackContext eventdata)
     {
         pauseMenu.SetActive(true);
         GameManager.instance.PauseTime();

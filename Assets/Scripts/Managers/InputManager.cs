@@ -22,10 +22,12 @@ public class InputManager : MonoBehaviour
         if (!instance)
         {
             instance = this;
+
         }
     }
     void Start()
     {
+        if (SaveSettings.instance.GetSavedInputAsset()) inputActions = SaveSettings.instance.GetSavedInputAsset();
         //if (SaveManager.instance.GetInputAssets() != null)
         //{
         //    inputActions = SaveManager.instance.GetInputAssets();

@@ -1550,7 +1550,7 @@ GameObject:
   - component: {fileID: 785274439}
   - component: {fileID: 785274438}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: UI - Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1635,8 +1635,8 @@ RectTransform:
   - {fileID: 1110580094}
   - {fileID: 431243068}
   - {fileID: 2013113017}
-  - {fileID: 5903320610797661970}
   - {fileID: 1906997861335467625}
+  - {fileID: 5903320610797661970}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
